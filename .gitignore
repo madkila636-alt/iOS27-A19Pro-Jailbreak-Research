@@ -1,0 +1,29 @@
+# Local device data and backups
+*.ipsw
+*.dmg
+*.backup/
+backup/
+device-details.json
+device-details.plist
+device-details.sha256
+baseline-fingerprint.txt
+
+# Secrets and identifiers
+.env
+.env.*
+*.pem
+*.p12
+*.mobileprovision
+*.key
+*.token
+secrets/
+private/
+
+# Build artifacts
+.DS_Store
+.DS_Store?
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
