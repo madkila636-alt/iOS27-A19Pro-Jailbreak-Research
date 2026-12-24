@@ -1,58 +1,52 @@
 # Research status
 
 **Last updated:** 2026-12-24  
-**Target build:** iOS 27.4 beta, `24D5036h`
+**Target:** iOS 27.4 beta, build `24D5036h`
 
-## Executive summary
+## Verified public release information
 
-The research environment and baseline documentation are in place. The target iPhone was paired over a cable, Developer Mode was enabled, an encrypted Finder backup was completed, and a device-details fingerprint was verified. No exploit development or jailbreak installation has been validated.
+Apple Developer lists iOS 27.4 beta build `24D5036h` as released December 15, 2026. A separate beta 1 v2 build, `24D5036l`, was released December 22. Build-specific findings must not be assumed to transfer across releases.
 
-**Conclusion:** no verified public jailbreak is established for iPhone 17 Pro Max (`iPhone18,2`, A19 Pro) on build `24D5036h`.
+- [Original beta release](https://developer.apple.com/news/releases/release-20261215f/)
+- [Separate beta 1 v2 release](https://developer.apple.com/news/releases/release-20261222f/)
 
-## Environment readiness
+The device owner reports an iPhone 17 Pro Max with A19 Pro and confirms the original build in Settings. No device-unique identifiers are published.
 
-| Item | Status | Notes |
-|---|---|---|
-| Device baseline | Recorded | Product type, board, architecture, OS/build |
-| Wired pairing | Complete | Recorded in local terminal history |
-| Developer Mode | Enabled | At time of baseline capture |
-| Encrypted Finder backup | Complete | Reported in terminal history |
-| Device-details SHA-256 | Verified | Local check returned OK |
-| Research folders | Created | Local workspace under `~/iOS27-Research` |
-| Public repository | Created | This repository; currently documentation-first |
+## Lab observations
 
-## Technical readiness
-
-| Component | Status |
+| Observation | Evidence status |
 |---|---|
-| A19 Pro kernel exploit | Unconfirmed |
-| Kernel read/write on build 24D5036h | Unconfirmed |
-| SPTM bypass | Unconfirmed |
-| PAC / KIP / MIE mitigation analysis | Not yet independently completed |
-| Rootless bootstrap on target | Not validated |
-| Sileo on target | Not validated |
-| ElleKit on target | Not validated |
-| Untethered persistence | Not available / not validated |
+| Xcode development environment | Owner-reported terminal output |
+| Wired device pairing and Developer Mode | Owner-reported |
+| Encrypted Finder backup | Reported complete; not independently inspected |
+| Local baseline integrity check | Reported SHA-256 check passed |
+| Signed SwiftUI test app launched | Owner-reported success |
+| Local temporary-file write/read test | PASS shown in supplied app screenshot |
+| Physical-device diagnostic version | Inconsistent screenshot (27.2); owner confirms 27.4 in Settings |
+| Jailbreak or elevated privileges | Not demonstrated |
 
-## Research notes currently on record
+The app test uses standard frameworks and its own temporary storage. It does not demonstrate a sandbox escape, privileged execution, or jailbreak.
 
-- **Terminus:** reported kernel read/write research range includes earlier iOS 27 versions; 27.4 beta compatibility remains unconfirmed.
-- **Liter8:** recorded as lacking A19 Pro support.
-- **Calif:** historical untethered demonstration on iOS 27.0.1; public installer availability for this target is not established.
-- **hotd0g:** sandbox escape category; not a jailbreak by itself.
-- **CryptSn0w:** recorded as patched historical research.
-- **Procursus:** bootstrap infrastructure; does not supply a kernel exploit.
+## Security research references
 
-These are project notes, not fresh independent verification. Before relying on any entry, add the original publication, commit, release, or advisory and record the exact tested build.
+- [Apple Platform Security: app security overview](https://support.apple.com/en-ie/guide/security/sec35dd877d0/web) — describes app isolation and signing.
+- [Apple Security Research Device Program](https://security.apple.com/research-device) — controlled research devices; applications for the 2026 cycle are closed.
+- [Apple Security Bounty](https://security.apple.com/bounty/) — official channel for reporting security issues.
+
+Earlier third-party claims recorded in project notes have not been independently validated for this model and build. No compatible working jailbreak has been established by this project.
 
 ## Next actions
 
-1. Build a source ledger with primary links and dates for each project.
-2. Confirm the exact support matrix for A19 Pro and build `24D5036h`.
-3. Document relevant kernel mitigations using public Apple/platform documentation.
-4. Define a safe, reproducible lab protocol before any code execution.
-5. Keep the device on its current firmware unless an explicit risk review supports a change.
+1. Maintain an evidence log distinguishing owner observations from independently verified facts.
+2. Develop reproducible benign app-level tests and document outcomes.
+3. Review official security guidance and submit genuine security findings privately through the appropriate disclosure channel.
+4. Maintain a current encrypted backup, and review security risks before any firmware decisions.
+
+## Privacy
+
+Exclude raw terminal output, personal account information, backups, pairing records, network addresses, serial numbers, UDIDs, ECIDs, and device-specific UUIDs from public files. Keep private diagnostic records local.
 
 ## Change log
 
-- 2026-12-24 — Initial public-facing status drafted from the supplied terminal-history notes. Sensitive device identifiers excluded.
+- 2026-12-24 — Initial public status drafted from local notes, excluding sensitive identifiers.
+- 2026-12-24 — Added independently sourced Apple release information, reported app-test results and their limitations, and official security research references.
